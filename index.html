@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RESONANCE — 공식 사이트</title>
+  <meta name="description" content="폐관된 미술관에 잠든 진실을 추적하라. 1인칭 공포 · 추리 · 어드벤처 RESONANCE 공식 사이트." />
+  <meta name="theme-color" content="#0A0908" />
+  <meta property="og:title" content="RESONANCE" />
+  <meta property="og:description" content="폐관된 미술관에 잠든 진실을 추적하라." />
+  <meta property="og:image" content="assets/images/key-art.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/images/key-art.jpg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <noscript><style>.loader{display:none}body.is-loading{overflow:auto}[data-hero-in]{opacity:1!important}.scrub-line{opacity:1}</style></noscript>
+</head>
+<body class="is-loading">
+
+  <!-- ============ GLOBAL LAYERS ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__code">NIGHT ARCHIVE · ENTRY No. 04</span>
+      <span class="loader__mark">RESONANCE</span>
+      <span class="loader__line"><i id="loaderBar"></i></span>
+      <span class="loader__note">폐관된 전시실의 조명을 켜는 중</span>
+    </div>
+  </div>
+
+  <div class="fx-grain" aria-hidden="true"></div>
+  <div class="fx-scratch" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-flashlight" id="fxFlashlight" aria-hidden="true"></div>
+  <div class="fx-museum-arch" aria-hidden="true">
+    <span class="fx-museum-arch__line fx-museum-arch__line--l"></span>
+    <span class="fx-museum-arch__line fx-museum-arch__line--r"></span>
+  </div>
+
+  <!-- 우측 전시관 관람 동선 미니맵 (데스크톱) -->
+  <aside class="floorplan" id="floorplan" aria-label="전시관 관람 동선">
+    <span class="floorplan__head">MAP</span>
+    <ol class="floorplan__list">
+      <li><a href="#main" class="is-active" data-fp="#main" aria-label="HALL 00 중앙 로비"><span>00</span><em>중앙 로비</em></a></li>
+      <li><a href="#intro" data-fp="#intro" aria-label="HALL 01 제1전시실"><span>01</span><em>제1전시실</em></a></li>
+      <li><a href="#gameplay" data-fp="#gameplay" aria-label="HALL 02 기록 상영실"><span>02</span><em>기록 상영실</em></a></li>
+      <li><a href="#atmosphere" data-fp="#atmosphere" aria-label="HALL 03 중앙 회랑"><span>03</span><em>중앙 회랑</em></a></li>
+      <li><a href="#features" data-fp="#features" aria-label="HALL 04 특별 수장고"><span>04</span><em>특별 수장고</em></a></li>
+      <li><a href="#final" data-fp="#final" aria-label="HALL 05 심연의 복도"><span>05</span><em>심연의 복도</em></a></li>
+    </ol>
+  </aside>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__left">
+      <a href="#main" class="nav__logo" aria-label="RESONANCE 처음으로">RESONANCE</a>
+      <span class="nav__hall" id="hallBadge" aria-live="polite">
+        <i></i><em id="hallCode">HALL 00</em><b id="hallName">중앙 로비</b>
+      </span>
+    </div>
+
+    <nav class="nav__menu" id="navMenu" aria-label="전시관 구역 안내">
+      <a href="#intro"><em>01</em>제1전시실</a>
+      <a href="#gameplay"><em>02</em>기록 상영실</a>
+      <a href="#atmosphere"><em>03</em>중앙 회랑</a>
+      <a href="#features"><em>04</em>특별 수장고</a>
+      <a href="#final"><em>05</em>전시 정보</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="nav__btn nav__btn--audio" id="audioToggle" type="button" aria-pressed="false" aria-label="전시관 공명음 켜기/끄기" title="전시관 공명음 (단축키 M)">
+        <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="audioLabel">공명음</span>
+      </button>
+
+      <button class="nav__btn" id="torchToggle" type="button" aria-pressed="true" aria-label="손전등 조명 효과 켜기/끄기" title="손전등 조명 효과 (단축키 L)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h6l2 5v3a3 3 0 0 1-2 2.83V21H9v-7.17A3 3 0 0 1 7 11V8l2-5zm1 5h4M12 15v3" />
+        </svg>
+        <span>손전등</span>
+      </button>
+
+      <button class="nav__btn nav__btn--fs" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="전체화면 모드로 전환" title="전체화면 관람 (단축키 F)">
+        <svg class="icon-fs-enter" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+        <svg class="icon-fs-exit" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+        </svg>
+        <span id="fullscreenLabel">전체화면</span>
+      </button>
+
+      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 01 — MAIN                                     -->
+    <!-- ===================================================== -->
+    <section class="hero" id="main" data-bg="#0A0908" data-hall="HALL 00" data-hall-name="중앙 로비">
+      <div class="hero__stage" id="heroStage">
+        <!-- 넓은 화면에서 좌우를 채우는 흐린 배경 레이어 -->
+        <div class="hero__ambient" data-depth="10" style="background-image:url('assets/images/key-art.jpg')"></div>
+
+        <!-- 메인 키 아트 (포스터) -->
+        <div class="hero__art" data-depth="22">
+          <img src="assets/images/key-art.jpg" alt="어두운 미술관 복도와 벽 뒤에 숨은 괴생명체, 액자 앞의 RESONANCE 로고" width="724" height="1024" fetchpriority="high" />
+          <!-- 로고 글리치용 오버레이 (포스터 로고 위치에 정확히 정렬) -->
+          <div class="hero__glitch" aria-hidden="true">
+            <img src="assets/images/resonance-emblem.jpg" alt="" />
+            <img src="assets/images/resonance-emblem.jpg" alt="" />
+          </div>
+          <div class="hero__lamp" aria-hidden="true"></div>
+        </div>
+
+        <canvas class="dust" data-dust="70" aria-hidden="true"></canvas>
+        <div class="hero__torch" id="heroTorch" aria-hidden="true"></div>
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="sr-only">RESONANCE</h1>
+        <p class="hero__genre" data-hero-in><span>1인칭 공포 · 추리 · 어드벤처</span></p>
+        <p class="hero__tagline" data-hero-in>폐관된 미술관에 잠든 진실을 추적하라.</p>
+      </div>
+
+      <a href="#intro" class="scroll-cue" aria-label="제1전시실로 입장">
+        <span class="scroll-cue__label">전시관 입장 · SCROLL</span>
+        <span class="scroll-cue__line"><i></i></span>
+      </a>
+
+      <div class="hero__meta" aria-hidden="true">
+        <span>ENTRANCE HALL · 00</span>
+        <span> 야간 특별 관람 · 야간 출입 통제 구역</span>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 02 — GAME INTRODUCTION                        -->
+    <!-- ===================================================== -->
+    <section class="intro section" id="intro" data-bg="#070605" data-hall="HALL 01" data-hall-name="제1전시실 · 소개">
+      <div class="hall-sign" data-fade aria-hidden="true">
+        <span class="hall-sign__line"></span>
+        <span class="hall-sign__badge"><em>HALL 01</em><b>ENTRANCE GALLERY · 제1전시실</b></span>
+        <span class="hall-sign__line"></span>
+      </div>
+
+      <div class="intro__grid">
+        <figure class="intro__media frame museum-frame" data-reveal-media>
+          <span class="picture-light" aria-hidden="true"><i></i></span>
+          <div class="frame__inner parallax-wrap">
+            <img class="parallax-img" src="assets/images/scene-entrance.jpg" alt="손전등 불빛이 비추는 어두운 전시실 입구" width="1280" height="720" loading="lazy" />
+            <span class="frame__ornament frame__ornament--tl" aria-hidden="true"></span>
+            <span class="frame__ornament frame__ornament--tr" aria-hidden="true"></span>
+            <span class="frame__ornament frame__ornament--bl" aria-hidden="true"></span>
+            <span class="frame__ornament frame__ornament--br" aria-hidden="true"></span>
+          </div>
+          <figcaption class="placard placard--brass">
+            <div class="placard__head">
+              <span class="placard__no">EXHIBIT No. 01</span>
+              <span class="placard__room">제1전시실 로비 · 현장 기록</span>
+            </div>
+            <strong class="placard__title">전시관 입구 (The Threshold)</strong>
+            <span class="placard__desc">폐관 이후 봉인되었던 중앙 유리문. 내부에서는 정체불명의 미세한 공명이 감지된다.</span>
+          </figcaption>
+        </figure>
+
+        <div class="intro__text">
+          <p class="eyebrow" data-fade><span class="eyebrow__no">HALL 01</span>전시 서문 · 게임 소개</p>
+          <h2 class="display intro__title" data-split>THE MUSEUM NEVER SLEEPS</h2>
+          <div class="intro__body" id="introBody">
+            <p class="scrub-line">기자인 당신은 수상한 전시관 깊숙이 들어서고,</p>
+            <p class="scrub-line">액자 너머에서 울려오는 기묘한 공명과 함께</p>
+            <p class="scrub-line">숨겨진 실험의 흔적, 그리고</p>
+            <p class="scrub-line">보이지 않던 존재와 마주한다.</p>
+          </div>
+          <dl class="spec" data-fade>
+            <div><dt>전시 분류 (장르)</dt><dd>1인칭 공포 · 추리 · 어드벤처</dd></div>
+            <div><dt>관람 환경 (플랫폼)</dt><dd>추후 공개</dd></div>
+            <div><dt>개관 일정 (출시)</dt><dd>추후 공개</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 03 — GAMEPLAY VIDEO                           -->
+    <!-- ===================================================== -->
+    <section class="gameplay section" id="gameplay" data-bg="#0A0908" data-hall="HALL 02" data-hall-name="기록 상영실">
+      <div class="hall-sign" data-fade aria-hidden="true">
+        <span class="hall-sign__line"></span>
+        <span class="hall-sign__badge"><em>HALL 02</em><b>SCREENING ARCHIVE · 기록 상영실</b></span>
+        <span class="hall-sign__line"></span>
+      </div>
+
+      <header class="section-head" data-fade-group>
+        <p class="eyebrow"><span class="eyebrow__no">HALL 02</span>현장 채증 기록 · 플레이 영상</p>
+        <h2 class="display" data-split>ENTER THE UNKNOWN</h2>
+        <p class="section-head__sub">어둠 속에 감춰진 진실을 마주하라.</p>
+      </header>
+
+      <!--
+        [영상 교체 방법]
+        - data-src   : MP4(H.264) 경로
+        - data-webm  : (선택) WebM 경로
+        - data-poster: 썸네일 이미지
+        영상 파일이 없으면 data-src 를 비워 두세요. "영상 준비 중" 상태로 표시됩니다.
+      -->
+      <div class="player museum-screen" id="player" data-reveal-scale>
+        <span class="picture-light picture-light--wide" aria-hidden="true"><i></i></span>
+        <div class="player__bar">
+          <span class="player__archive-tag">
+            <i></i>ARCHIVE TAPE · 16:9 DIRECT FEED
+            <em class="player__timecode" id="playerTimecode">REC 02:14:09:18</em>
+          </span>
+          <button class="player__fs-btn" id="playerFullscreen" type="button" aria-label="영상 전체화면으로 보기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+            <span>상영실 전체화면</span>
+          </button>
+        </div>
+        <div class="player__frame" id="playerFrame">
+          <video class="player__video" id="playerVideo" playsinline preload="none"></video>
+          <img class="player__poster" id="playerPoster" src="assets/images/scene-creature.jpg" alt="" loading="lazy" />
+          <div class="player__overlay"></div>
+
+          <button class="player__play" id="playerPlay" aria-label="플레이 영상 재생">
+            <span class="player__ring"></span>
+            <span class="player__ring player__ring--dash"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          </button>
+          <p class="player__label" id="playerLabel"><span id="playerChapter">TAPE 03</span> <b id="playerTitle">조우 — 제3회랑</b></p>
+
+          <button class="player__corner-fs" id="playerCornerFs" type="button" aria-label="플레이어 전체화면 전환" title="전체화면 전환">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          </button>
+
+          <div class="player__empty" id="playerEmpty" hidden>
+            <span class="player__empty-mark">◇</span>
+            <p>영상 준비 중</p>
+            <small>플레이 영상이 곧 공개됩니다.</small>
+          </div>
+
+          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+        </div>
+      </div>
+
+      <ol class="chapters" id="chapters" aria-label="상영 기록 선택" data-fade-group>
+        <li>
+          <button class="chapter"
+            data-src="assets/videos/prologue-road.mp4"
+            data-webm="assets/videos/prologue-road.webm"
+            data-poster="assets/images/scene-road.jpg"
+            data-chapter="TAPE 01" data-title="미술관으로 가는 길">
+            <span class="chapter__thumb"><img src="assets/images/scene-road.jpg" alt="" loading="lazy" /></span>
+            <span class="chapter__meta"><em>TAPE 01 · 외부 진입로</em><b>미술관으로 가는 길</b><small>00:07</small></span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter"
+            data-src="assets/videos/museum-entrance.mp4"
+            data-webm="assets/videos/museum-entrance.webm"
+            data-poster="assets/images/scene-entrance.jpg"
+            data-chapter="TAPE 02" data-title="전시관 입구">
+            <span class="chapter__thumb"><img src="assets/images/scene-entrance.jpg" alt="" loading="lazy" /></span>
+            <span class="chapter__meta"><em>TAPE 02 · 제1전시실</em><b>전시관 입구</b><small>00:05</small></span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter is-active"
+            data-src="assets/videos/gameplay-encounter.mp4"
+            data-webm=""
+            data-poster="assets/images/scene-creature.jpg"
+            data-chapter="TAPE 03" data-title="조우 — 제3회랑">
+            <span class="chapter__thumb"><img src="assets/images/scene-creature.jpg" alt="" loading="lazy" /></span>
+            <span class="chapter__meta"><em>TAPE 03 · 심층 복도</em><b>조우 — 제3회랑</b><small>00:23</small></span>
+          </button>
+        </li>
+      </ol>
+
+      <div class="pillars" data-fade-group>
+        <div class="pillar">
+          <span class="pillar__no">GUIDE I</span>
+          <h3>탐색</h3>
+          <p>손전등 하나에 의지해 폐관된 전시실과 복도를 직접 걸어 들어간다.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__no">GUIDE II</span>
+          <h3>조사</h3>
+          <p>전시품과 남겨진 흔적을 살피며 사건의 조각을 하나씩 맞춰 나간다.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__no">GUIDE III</span>
+          <h3>생존</h3>
+          <p>어둠 속에서 다가오는 존재의 기척을 읽고, 들키기 전에 피한다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 04 — ATMOSPHERE                               -->
+    <!-- ===================================================== -->
+    <section class="atmosphere section" id="atmosphere" data-bg="#100B08" data-hall="HALL 03" data-hall-name="중앙 회랑 · 전시실">
+      <div class="hall-sign" data-fade aria-hidden="true">
+        <span class="hall-sign__line"></span>
+        <span class="hall-sign__badge"><em>HALL 03</em><b>MAIN CORRIDOR · 중앙 회랑 상설 전시</b></span>
+        <span class="hall-sign__line"></span>
+      </div>
+
+      <header class="section-head section-head--split" data-fade-group>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__no">HALL 03</span>상설 전시 컬렉션 · 전시실</p>
+          <h2 class="display" data-split>THE ATMOSPHERE</h2>
+        </div>
+        <p class="section-head__desc">빛이 닿지 않는 복도, 시선을 거두지 않는 초상화, 그리고 그 너머의 무언가. 각 액자를 클릭하면 작품을 확대하거나 전체화면으로 감상할 수 있습니다.</p>
+      </header>
+
+      <div class="gallery" id="gallery">
+        <figure class="tile tile--a museum-frame" data-reveal-media>
+          <span class="picture-light" aria-hidden="true"><i></i></span>
+          <button class="tile__btn" data-full="assets/images/scene-corridor.jpg" data-caption="EXHIBIT No. 02 — 어두운 미술관 복도 (제2전시실 서측 통로)">
+            <span class="tile__img parallax-wrap">
+              <img class="parallax-img" src="assets/images/scene-corridor.jpg" alt="불빛이 끊긴 어두운 미술관 복도" loading="lazy" />
+              <span class="frame__ornament frame__ornament--tl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--tr" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--bl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--br" aria-hidden="true"></span>
+            </span>
+          </button>
+          <figcaption class="placard placard--brass">
+            <div class="placard__head">
+              <span class="placard__no">EXHIBIT No. 02</span>
+              <span class="placard__room">제2전시실 서측 통로</span>
+            </div>
+            <strong class="placard__title">어두운 미술관 복도</strong>
+            <span class="placard__desc">전력이 차단된 복도 끝에서 간헐적인 형광등 점멸과 발소리가 보고됨.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile tile--b museum-frame" data-reveal-media>
+          <span class="picture-light" aria-hidden="true"><i></i></span>
+          <button class="tile__btn" data-full="assets/images/scene-portrait.jpg" data-caption="EXHIBIT No. 03 — 오래된 액자와 기괴한 초상화 (작자 미상, 19세기 추정)">
+            <span class="tile__img parallax-wrap">
+              <img class="parallax-img" src="assets/images/scene-portrait.jpg" alt="낡은 금빛 액자 속 희미한 인물의 초상" loading="lazy" />
+              <span class="frame__ornament frame__ornament--tl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--tr" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--bl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--br" aria-hidden="true"></span>
+            </span>
+          </button>
+          <figcaption class="placard placard--brass">
+            <div class="placard__head">
+              <span class="placard__no">EXHIBIT No. 03</span>
+              <span class="placard__room">초상화 구역 · 캔버스 유채</span>
+            </div>
+            <strong class="placard__title">오래된 액자와 기괴한 초상화</strong>
+            <span class="placard__desc">관람자의 위치가 바뀌어도 시선이 따라오는 듯한 착시를 유발하는 초상화.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile tile--c museum-frame" data-reveal-media>
+          <span class="picture-light" aria-hidden="true"><i></i></span>
+          <button class="tile__btn" data-full="assets/images/scene-display-case.jpg" data-caption="EXHIBIT No. 04 — 전시품이 놓인 유리 진열장 (중앙 홀 제3케이스)">
+            <span class="tile__img parallax-wrap">
+              <img class="parallax-img" src="assets/images/scene-display-case.jpg" alt="조명이 비추는 유리 진열장 속 전시품" loading="lazy" />
+              <span class="frame__ornament frame__ornament--tl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--tr" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--bl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--br" aria-hidden="true"></span>
+            </span>
+          </button>
+          <figcaption class="placard placard--brass">
+            <div class="placard__head">
+              <span class="placard__no">EXHIBIT No. 04</span>
+              <span class="placard__room">중앙 홀 · 강화유리 진열장</span>
+            </div>
+            <strong class="placard__title">전시품이 놓인 유리 진열장</strong>
+            <span class="placard__desc">대리석 흉상과 황금 장신구. 유리 표면에 신원 미상의 지문이 남아 있다.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile tile--d museum-frame" data-reveal-media>
+          <span class="picture-light" aria-hidden="true"><i></i></span>
+          <button class="tile__btn" data-full="assets/images/scene-lurker.jpg" data-caption="EXHIBIT No. 05 — 정체불명의 존재가 숨어 있는 공간 (출입 통제 구역)">
+            <span class="tile__img parallax-wrap">
+              <img class="parallax-img" src="assets/images/scene-lurker.jpg" alt="전시실 벽 뒤에서 몸을 숨긴 정체불명의 존재" loading="lazy" />
+              <span class="frame__ornament frame__ornament--tl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--tr" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--bl" aria-hidden="true"></span>
+              <span class="frame__ornament frame__ornament--br" aria-hidden="true"></span>
+            </span>
+          </button>
+          <figcaption class="placard placard--brass">
+            <div class="placard__head">
+              <span class="placard__no">EXHIBIT No. 05</span>
+              <span class="placard__room">제3전시실 가벽 너머 · 미분류</span>
+            </div>
+            <strong class="placard__title">정체불명의 존재가 숨어 있는 공간</strong>
+            <span class="placard__desc">전시 목록에 등록된 적 없는 형체. 빛을 비추면 가벽 뒤로 모습을 감춘다.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 05 — FEATURES                                 -->
+    <!-- ===================================================== -->
+    <section class="features section" id="features" data-bg="#0A0908" data-hall="HALL 04" data-hall-name="특별 수장고">
+      <div class="hall-sign" data-fade aria-hidden="true">
+        <span class="hall-sign__line"></span>
+        <span class="hall-sign__badge"><em>HALL 04</em><b>RESTRICTED VAULT · 특별 수장고</b></span>
+        <span class="hall-sign__line"></span>
+      </div>
+
+      <header class="section-head" data-fade-group>
+        <p class="eyebrow"><span class="eyebrow__no">HALL 04</span>특별 수장고 · 핵심 요소</p>
+        <h2 class="display" data-split>THREE RESONANCES</h2>
+      </header>
+
+      <div class="exhibits">
+        <article class="exhibit" data-exhibit>
+          <span class="vitrine-lamp" aria-hidden="true"><i></i></span>
+          <div class="exhibit__img">
+            <img src="assets/images/scene-investigation.jpg" alt="손전등으로 전시실을 조사하는 장면" loading="lazy" />
+            <span class="vitrine-glass" aria-hidden="true"></span>
+          </div>
+          <div class="exhibit__body">
+            <span class="exhibit__tag">VITRINE CASE · 01</span>
+            <span class="exhibit__no">01</span>
+            <h3 class="exhibit__title">INVESTIGATION</h3>
+            <p class="exhibit__ko">조사</p>
+            <span class="exhibit__rule"></span>
+            <p class="exhibit__desc">미술관 곳곳에 숨겨진 단서와 흔적을 조사하고 사건의 진실을 밝혀내는 추리 요소.</p>
+          </div>
+        </article>
+
+        <article class="exhibit" data-exhibit>
+          <span class="vitrine-lamp" aria-hidden="true"><i></i></span>
+          <div class="exhibit__img">
+            <img src="assets/images/scene-creature.jpg" alt="손전등 불빛 속으로 달려드는 정체불명의 존재" loading="lazy" />
+            <span class="vitrine-glass" aria-hidden="true"></span>
+          </div>
+          <div class="exhibit__body">
+            <span class="exhibit__tag">VITRINE CASE · 02</span>
+            <span class="exhibit__no">02</span>
+            <h3 class="exhibit__title">HORROR</h3>
+            <p class="exhibit__ko">공포</p>
+            <span class="exhibit__rule"></span>
+            <p class="exhibit__desc">어둠 속에서 모습을 드러내는 정체불명의 존재와 마주하는 심리적 공포.</p>
+          </div>
+        </article>
+
+        <article class="exhibit" data-exhibit>
+          <span class="vitrine-lamp" aria-hidden="true"><i></i></span>
+          <div class="exhibit__img">
+            <img src="assets/images/scene-mystery.jpg" alt="금빛 액자 속 희미한 인물의 형상" loading="lazy" />
+            <span class="vitrine-glass" aria-hidden="true"></span>
+          </div>
+          <div class="exhibit__body">
+            <span class="exhibit__tag">VITRINE CASE · 03</span>
+            <span class="exhibit__no">03</span>
+            <h3 class="exhibit__title">MYSTERY</h3>
+            <p class="exhibit__ko">미스터리</p>
+            <span class="exhibit__rule"></span>
+            <p class="exhibit__desc">전시관에 감춰진 비밀과 기묘한 현상의 원인을 추적하는 미스터리 어드벤처.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 06 — FINAL                                    -->
+    <!-- ===================================================== -->
+    <section class="final" id="final" data-bg="#050404" data-hall="HALL 05" data-hall-name="심연의 복도">
+      <div class="final__bg" aria-hidden="true">
+        <img src="assets/images/scene-mystery.jpg" alt="" loading="lazy" />
+      </div>
+      <canvas class="dust" data-dust="40" aria-hidden="true"></canvas>
+
+      <div class="final__content">
+        <div class="final__emblem" data-reveal-scale>
+          <img src="assets/images/resonance-emblem.jpg" alt="RESONANCE" loading="lazy" />
+        </div>
+        <p class="final__line" data-letters>THE TRUTH IS WAITING.</p>
+        <span class="final__rule" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER / OFFICIAL INFO ============ -->
+    <footer class="footer" id="info">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="footer__logo">RESONANCE</span>
+          <p>폐관된 미술관에 잠든 진실을 추적하라.</p>
+        </div>
+
+        <div class="footer__col">
+          <h4>게임 정보</h4>
+          <dl>
+            <div><dt>타이틀</dt><dd>RESONANCE</dd></div>
+            <div><dt>장르</dt><dd>1인칭 공포 · 추리 · 어드벤처</dd></div>
+            <div><dt>플랫폼</dt><dd>추후 공개</dd></div>
+            <div><dt>출시일</dt><dd>추후 공개</dd></div>
+            <div><dt>이용등급</dt><dd>등급 분류 예정</dd></div>
+          </dl>
+        </div>
+
+        <div class="footer__col">
+          <h4>제작</h4>
+          <dl>
+            <div><dt>개발</dt><dd>뉴비 동아리</dd></div>
+            <div><dt>디렉터</dt><dd>뉴비</dd></div>
+            <div><dt>아트</dt><dd>뉴비</dd></div>
+            <div><dt>사운드</dt><dd>뉴비</dd></div>
+            <div><dt>문의</dt><dd><a href="mailto:contact@example.com">contact@example.com</a></dd></div>
+          </dl>
+        </div>
+
+        <div class="footer__col">
+          <h4>소식</h4>
+          <ul class="footer__links">
+            <li><a href="#" aria-disabled="true">X (Twitter)</a></li>
+            <li><a href="#" aria-disabled="true">YouTube</a></li>
+            <li><a href="#" aria-disabled="true">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 뉴비 동아리. All rights reserved.</span>
+        <span>본 사이트의 이미지와 영상은 개발 중인 화면으로, 최종 결과물과 다를 수 있습니다.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============ BACK TO TOP ============ -->
+  <button class="to-top" id="toTop" aria-label="맨 위로 이동">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="to-top__track" cx="24" cy="24" r="22" />
+      <circle class="to-top__ring" id="toTopRing" cx="24" cy="24" r="22" />
+      <path d="M24 31V17M18 22l6-6 6 6" />
+    </svg>
+  </button>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="전시 작품 확대 보기" hidden>
+    <div class="lightbox__backdrop" data-close></div>
+    <figure class="lightbox__figure">
+      <span class="picture-light picture-light--lb" aria-hidden="true"><i></i></span>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__fs" id="lightboxFullscreen" type="button" aria-label="전체화면 전환" title="전체화면 전환">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+    </button>
+    <button class="lightbox__btn lightbox__close" data-close aria-label="닫기">✕</button>
+    <button class="lightbox__btn lightbox__prev" id="lightboxPrev" aria-label="이전 작품">←</button>
+    <button class="lightbox__btn lightbox__next" id="lightboxNext" aria-label="다음 작품">→</button>
+    <span class="lightbox__count" id="lightboxCount"></span>
+  </div>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
